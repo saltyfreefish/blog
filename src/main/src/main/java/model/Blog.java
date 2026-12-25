@@ -1,0 +1,66 @@
+package model;
+
+
+import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
+
+/**
+ * Created with IntelliJ IDEA.
+ * Description:
+ * User: WangWZ
+ * Date: 2023-05-07
+ * Time: 17:22
+ */
+public class Blog {
+    private int blogId;
+    private String title;
+    private String content;
+    private int userId;
+    private Timestamp postTime;
+
+    public int getBlogId() {
+        return blogId;
+    }
+
+    public void setBlogId(int blogId) {
+        this.blogId = blogId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    //    public Timestamp getPostTime() {
+//        return postTime;
+//    }
+    public String getPostTime() {
+        //使用 SimpleDataFormat 来完成时间戳到格式化时间的转换
+        //这个方法需要指定转化的格式，然后调用 format 来进行转换
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        return simpleDateFormat.format(postTime);
+    }
+
+    public void setPostTime(Timestamp postTime) {
+        this.postTime = postTime;
+    }
+}

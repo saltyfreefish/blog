@@ -7,7 +7,7 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 //拉取测试
-//云端测试
+//本地测试
 <html>
   <head>
     <title>Title</title>
