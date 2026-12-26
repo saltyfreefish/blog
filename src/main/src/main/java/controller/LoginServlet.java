@@ -1,5 +1,6 @@
 package controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,7 +16,18 @@ import java.io.IOException;
 public class LoginServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-
+        resp.setContentType("application/json;charset=UTF-8");
+        HttpSession session = req.getSession();
+        User user= (User) session.getAttribute("user");
+        if(user==null){
+            user=new User();
+            String userJson=new ObjectMapper().writeValueAsString(user);
+            resp.getWriter().write(userJson);
+            return;
+        }
+        user.setPassword("");
+        String userJson=new ObjectMapper().writeValueAsString(user);
+        resp.getWriter().write(userJson);
     }
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
