@@ -2,5 +2,6 @@
 <project version="4">
   <component name="DataSourcePerFileMappings">
     <file url="file://$PROJECT_DIR$/src/main/src/main/java/model/BlogDao.java" value="82e6c9e5-910b-428a-9364-32a79905c9c1" />
+    <file url="file://$PROJECT_DIR$/src/main/src/main/java/model/UserDao.java" value="82e6c9e5-910b-428a-9364-32a79905c9c1" />
   </component>
 </project>
