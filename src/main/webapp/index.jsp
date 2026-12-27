@@ -149,7 +149,7 @@
             actions.appendChild(readLink);
 
             // 只在当前用户是文章作者时显示删除按钮
-            if (currentUser && currentUser.userId === blog.uesrId) {
+            if (currentUser && currentUser.userId === blog.userId) {
                 var deleteBtn = document.createElement('button');
                 deleteBtn.className = 'btn btn-delete';
                 deleteBtn.type = 'button';
