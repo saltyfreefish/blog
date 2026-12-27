@@ -1,0 +1,690 @@
+/* 博客系统公共样式，与首页保持统一风格 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 顶部导航栏 */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.logo::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2563eb;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-link {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #4b5563;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.nav-link.primary {
+    background: #2563eb;
+    color: #fff;
+    font-weight: 500;
+}
+
+.nav-link.primary:hover {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+/* common.js 会把用户名写入 .card>h3 */
+.card {
+    display: flex;
+    align-items: center;
+}
+
+.card > h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.card > h3::before {
+    content: "👤 ";
+}
+
+.user-name {
+    color: #374151;
+    font-weight: 500;
+}
+
+.user-name::before {
+    content: "👤 ";
+}
+
+/* 首页横幅 */
+.hero {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: #fff;
+    padding: 56px 24px 72px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* 首页文章列表 */
+.list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.list-header h2 {
+    font-size: 18px;
+    color: #111827;
+}
+
+.list-count {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.blog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.blog-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    border: 1px solid #eef0f4;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.blog-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.blog-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+.blog-meta {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 12px;
+}
+
+.blog-desc {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #4b5563;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 16px;
+}
+
+.blog-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 内页顶部横幅 */
+.page-banner {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: #fff;
+    padding: 40px 24px 60px;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.page-banner p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* 主容器（上移覆盖横幅底部） */
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: -32px auto 0;
+    padding: 0 24px 48px;
+    flex: 1;
+}
+
+/* 通用按钮 */
+.btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    background: none;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-read {
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    padding: 7px 16px;
+}
+
+.btn-read:hover {
+    background: #dbeafe;
+}
+
+.btn-delete {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+    font-size: 13px;
+    padding: 7px 16px;
+}
+
+.btn-delete:hover {
+    background: #fee2e2;
+}
+
+/* 文章列表卡片（blog_list.jsp） */
+.right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.blog {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    border: 1px solid #eef0f4;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.blog:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.blog .title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+.blog .date {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 12px;
+}
+
+.blog .desc {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #4b5563;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 16px;
+}
+
+.blog > a {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.blog > a:hover {
+    background: #dbeafe;
+}
+
+/* 登录页 */
+.login-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: linear-gradient(160deg, #eff6ff 0%, #f5f7fb 45%, #f3e8ff 100%);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-dialog {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+    border: 1px solid #eef0f4;
+}
+
+.login-dialog h3 {
+    font-size: 22px;
+    color: #111827;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.login-dialog .row {
+    margin-bottom: 16px;
+}
+
+.login-dialog .row span {
+    display: block;
+    font-size: 14px;
+    color: #374151;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.login-dialog input[type="text"],
+.login-dialog input[type="password"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.login-dialog input[type="text"]:focus,
+.login-dialog input[type="password"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.login-dialog input[type="submit"] {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+}
+
+.login-dialog input[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+/* 博客详情页 */
+.blog-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    border: 1px solid #eef0f4;
+}
+
+.blog-content > h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+    word-break: break-word;
+}
+
+.blog-content .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #eef0f4;
+}
+
+.blog-content .date {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.blog-content .nav a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    transition: background 0.2s;
+}
+
+.blog-content .nav a:hover {
+    background: #fee2e2;
+}
+
+#content {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #374151;
+    word-break: break-word;
+}
+
+#content h1,
+#content h2,
+#content h3,
+#content h4 {
+    color: #111827;
+    margin: 24px 0 12px;
+    line-height: 1.4;
+}
+
+#content h1 { font-size: 26px; }
+#content h2 { font-size: 22px; }
+#content h3 { font-size: 19px; }
+#content h4 { font-size: 16px; }
+
+#content p {
+    margin: 12px 0;
+}
+
+#content ul,
+#content ol {
+    padding-left: 24px;
+    margin: 12px 0;
+}
+
+#content blockquote {
+    padding: 10px 16px;
+    margin: 16px 0;
+    border-left: 4px solid #2563eb;
+    background: #f8fafc;
+    color: #4b5563;
+    border-radius: 0 8px 8px 0;
+}
+
+#content code {
+    padding: 2px 6px;
+    background: #f1f5f9;
+    border-radius: 4px;
+    font-size: 0.92em;
+    color: #be185d;
+}
+
+#content pre {
+    padding: 16px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 16px 0;
+}
+
+#content pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+#content img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+#content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+
+#content table th,
+#content table td {
+    border: 1px solid #e5e7eb;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+#content table th {
+    background: #f8fafc;
+}
+
+/* 写博客页 */
+.add-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+}
+
+.blog-edit-container {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    border: 1px solid #eef0f4;
+    padding: 16px;
+}
+
+.blog-edit-container .title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.blog-edit-container .title input[type="text"] {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.blog-edit-container .title input[type="text"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.blog-edit-container input[type="submit"] {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.blog-edit-container input[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+#editor {
+    border: 1px solid #eef0f4;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* 页脚 */
+.footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: #9ca3af;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+/* 状态提示 */
+.state-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 48px 24px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+    border: 1px dashed #d1d5db;
+}
+
+.state-box a {
+    color: #2563eb;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .navbar-inner {
+        padding: 0 14px;
+    }
+
+    .hero {
+        padding: 40px 16px 60px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .page-banner {
+        padding: 30px 16px 50px;
+    }
+
+    .page-banner h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        padding: 14px 14px 36px;
+    }
+
+    .blog,
+    .blog-card,
+    .blog-content {
+        padding: 18px;
+    }
+
+    .nav-link {
+        padding: 6px 10px;
+    }
+
+    .add-page {
+        padding: 14px;
+    }
+}

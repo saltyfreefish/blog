@@ -18,7 +18,7 @@ import java.sql.SQLException;
  */
 
 public class DBUtil {
-    private static String URL = "jdbc:mysql://127.0.0.1:3306/blogsystem?characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai";
+    private static String URL = "jdbc:mysql://127.0.0.1:3306/blog?characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai";
     private static String USERNAME = "root";
     private static String PASSWORD = "123456";
 
